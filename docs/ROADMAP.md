@@ -5,7 +5,7 @@ All entries are planned work until merged, tested, and documented. Priorities ma
 ## Phase 0: Project governance
 - [x] Establish public scope and pre-alpha status
 - [x] Publish architecture, capability registry, security policy, and roadmap
-- [ ] Select license after dependency and legal review
+- [x] Select and publish Apache-2.0 for original project materials (third-party dependency and legal review remains a release gate)
 - [ ] Establish contribution and release governance
 
 ## Phase 1: Reproducible artifact foundation
