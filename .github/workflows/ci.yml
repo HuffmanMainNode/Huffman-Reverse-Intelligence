@@ -1,0 +1,80 @@
+name: Private engineering checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+        with:
+          toolchain: stable
+          components: rustfmt
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Verify immutable GitHub Actions pins
+        run: python scripts/check_action_pins.py
+      - name: Validate locked dependency graph
+        run: cargo metadata --locked --format-version 1
+      - name: Check formatting
+        run: cargo fmt --manifest-path core/Cargo.toml -- --check
+      - name: Run Rust tests
+        run: cargo test --locked --manifest-path core/Cargo.toml
+      - name: Run Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Run Python tests
+        env:
+          PYTHONPATH: python
+        run: python -m unittest discover -s tests/python -v
+      - name: Build release core
+        run: cargo build --locked --release --manifest-path core/Cargo.toml
+      - name: Generate SPDX 2.3 SBOM from locked dependency graph
+        run: python scripts/generate_sbom.py --output sbom.spdx.json
+      - name: Collect exact third-party license texts
+        run: python scripts/collect_third_party_licenses.py --output third-party-licenses.zip --notices THIRD-PARTY-NOTICES.md
+      - name: Build Python CLI wheel
+        run: python -m pip wheel . --no-deps --wheel-dir wheelhouse
+      - name: Install built wheel
+        run: python -c "import glob,subprocess,sys; wheels=glob.glob('wheelhouse/*.whl'); assert len(wheels)==1, wheels; subprocess.check_call([sys.executable,'-m','pip','install','--force-reinstall','--no-deps',wheels[0]])"
+      - name: Check installed Python dependency consistency
+        run: python -m pip check
+      - name: Verify installed CLI and core binary
+        run: python tests/python/installed_cli_smoke.py
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Parse workflow YAML files
+        run: ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.yml").each { |file| YAML.parse_file(file) }'
+      - name: Set up Rust for dependency auditing
+        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+        with:
+          toolchain: stable
+      - name: Install pinned cargo-deny binary
+        run: |
+          curl -fsSL https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/cargo-deny.tar.gz"
+          echo "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  $RUNNER_TEMP/cargo-deny.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/cargo-deny"
+          tar -xzf "$RUNNER_TEMP/cargo-deny.tar.gz" -C "$RUNNER_TEMP/cargo-deny"
+          CARGO_DENY_BIN="$(find "$RUNNER_TEMP/cargo-deny" -type f -name cargo-deny -print -quit)"
+          test -n "$CARGO_DENY_BIN"
+          chmod +x "$CARGO_DENY_BIN"
+          echo "$(dirname "$CARGO_DENY_BIN")" >> "$GITHUB_PATH"
+      - name: Audit Rust dependencies, licenses, and sources
+        run: cargo deny --all-features check
