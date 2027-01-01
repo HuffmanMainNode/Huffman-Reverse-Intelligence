@@ -45,9 +45,11 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md), [CAPABILITIES.md](docs/CAPABILITIES
 
 Use reverse-engineering tools only within the scope of applicable law and valid authorization. Public availability does not automatically grant permission to bypass technical controls, redistribute protected material, or process private data. Read [ACCEPTABLE_USE.md](ACCEPTABLE_USE.md) and [SECURITY.md](SECURITY.md). These documents are not legal advice.
 
-## Licensing
+## License
 
-**No open-source license has been selected or granted yet.** Until a complete license and third-party dependency review are published, do not assume permission to reuse, modify, or redistribute project code. See [LICENSE-PENDING.md](LICENSE-PENDING.md).
+The original project materials in this repository are licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The license does not grant rights to third-party materials, trademarks, or assets that are separately identified or governed by their own terms.
+
+The public branch is currently documentation-only and declares no runtime dependencies. Any future dependency, adapter, bundled tool, dataset, or other third-party asset must undergo maintenance, security, compatibility, license, and attribution review before inclusion or distribution. See [NOTICE](NOTICE) for the current third-party notice record.
 
 ## Contributing
 
