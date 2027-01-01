@@ -1,10 +1,10 @@
 # Huffman Reverse Intelligence (HRI)
 
-<sub>**PRE-ALPHA · PUBLIC IMPLEMENTATION PR UNDER REVIEW · NOT A RELEASE**</sub>
+<sub>**PRE-ALPHA · PUBLIC SOURCE · NOT A VERSIONED RELEASE**</sub>
 
 HRI is a local-first, evidence-driven reverse-engineering workbench for artifacts and systems users are authorized to examine. The goal is to make advanced technical analysis more reproducible, extensible, and accessible through independently implemented components and optional specialist engines.
 
-## Public implementation in this review branch
+## Current public implementation
 
 - Rust local-file intake with bounded reads, streaming SHA-256, format hints, and final-component no-follow handling on Linux/Windows.
 - Bounded ELF32/ELF64 metadata parsing.
@@ -81,6 +81,6 @@ The active study target is the accessible multi-engine binary-analysis workbench
 
 HRI does not claim Ghidra/IDA parity, universal compatibility, or performance superiority. Next milestones are deeper ELF/PE table validation, Mach-O metadata, instruction decoding through vetted libraries, function/CFG analysis, a licensed ground-truth corpus, and differential benchmarks.
 
-## Review and release status
+## Release status
 
-See [alpha implementation review](docs/ALPHA-IMPLEMENTATION-REVIEW.md) and [public roadmap](docs/ROADMAP.md). This branch is under review; public PR CI and human review must pass before merge. No versioned public release is published.
+The first alpha implementation is merged into the public default branch. See [implementation review record](docs/ALPHA-IMPLEMENTATION-REVIEW.md) and [public roadmap](docs/ROADMAP.md). PR checks passed on the exact merged source head; post-merge main-branch CI is being revalidated. No versioned public release is published.
