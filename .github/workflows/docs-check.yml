@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in README.md docs/ARCHITECTURE.md docs/CAPABILITIES.md docs/ROADMAP.md ACCEPTABLE_USE.md SECURITY.md CONTRIBUTING.md LICENSE-PENDING.md; do
+          for file in README.md docs/ARCHITECTURE.md docs/CAPABILITIES.md docs/ROADMAP.md docs/BENCHMARK-METHODOLOGY.md ACCEPTABLE_USE.md SECURITY.md CONTRIBUTING.md LICENSE-PENDING.md; do
             test -s "$file"
           done
           grep -q "UNDER CONSTRUCTION" README.md
