@@ -4,7 +4,8 @@
 **Public PR:** [#4 — Publish HRI alpha artifact intake](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/pull/4)  
 **Merge commit:** `9d1b434e7da3308b321266643e020202caf6b936`  
 **PR head validated:** `d0febb2b7354df3020ed6a7cb93f3f23a38cd9f7`  
-**PR CI:** [run #53106678375](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/actions/runs/53106678375) — Ubuntu, Windows, and supply-chain jobs passed.  
+**PR CI:** [run #53106678375](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/actions/runs/53106678375) — Ubuntu, Windows, and supply-chain jobs passed.
+**Post-merge main CI:** [run #53106990676](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/actions/runs/53106990676) — Ubuntu, Windows, and supply-chain jobs passed on exact commit `404d5296eabb91f60b066437be0e435682258e1d`.  
 **Source workspace:** private HRI engineering repository.  
 **Source code head:** `6bf14cfba627cdcc3ae6a37f12fce8599b296ed2`  
 **Source workspace CI:** [run #53084966972](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence-Private/actions/runs/53084966972) — Linux, Windows, and supply-chain jobs passed.
