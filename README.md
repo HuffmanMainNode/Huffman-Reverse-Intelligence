@@ -83,4 +83,4 @@ HRI does not claim Ghidra/IDA parity, universal compatibility, or performance su
 
 ## Release status
 
-The first alpha implementation is merged into the public default branch. See [implementation review record](docs/ALPHA-IMPLEMENTATION-REVIEW.md) and [public roadmap](docs/ROADMAP.md). PR checks passed on the exact merged source head; post-merge main-branch CI is being revalidated. No versioned public release is published.
+The first alpha implementation is merged into the public default branch. See [implementation review record](docs/ALPHA-IMPLEMENTATION-REVIEW.md) and [public roadmap](docs/ROADMAP.md). PR checks and post-merge main CI passed on exact commits; no versioned public release is published. No versioned public release is published.
