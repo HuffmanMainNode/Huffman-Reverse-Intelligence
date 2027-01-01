@@ -7,7 +7,7 @@ This document records the selected working implementation direction for the pre-
 - Core implementation language: Rust.
 - User-facing CLI and orchestration: Python.
 - Primary operating model: local-first and offline-capable.
-- Public license: still pending; no reuse or redistribution rights are granted by this document.
+- Project license: Apache License 2.0 for original project materials; see the root LICENSE and NOTICE files.
 - Dynamic execution: out of scope for the first implementation milestone.
 
 ## Design goals
@@ -97,7 +97,7 @@ Before selecting implementation dependencies:
 - Prefer maintained libraries with clear security and licensing posture over custom parsers or decoders.
 - Do not implement a custom instruction decoder as the first path when suitable maintained engines exist.
 
-No dependency should be described as approved until its review is recorded. No public code release should be treated as open-source until the repository owner selects and publishes a complete project license and resolves third-party notices.
+The Apache-2.0 project license applies only to original project materials contributed under that license. It does not relicense third-party components, datasets, documentation, trademarks, or assets. Each such item must retain its own license terms and required notices. No dependency should be described as approved until its review is recorded.
 
 ## Safety boundary
 
