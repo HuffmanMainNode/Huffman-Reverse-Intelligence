@@ -1,6 +1,8 @@
 name: HRI cross-platform and supply-chain checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
