@@ -44,6 +44,10 @@ jobs:
         env:
           SOURCE_DATE_EPOCH: "1798761600"
         run: python -m pip wheel . --no-deps --wheel-dir wheelhouse
+      - name: Normalize wheel metadata and archive representation
+        env:
+          SOURCE_DATE_EPOCH: "1798761600"
+        run: python scripts/normalize_wheel.py wheelhouse/hri_cli-0.1.0-py3-none-any.whl
       - name: Install built Python CLI wheel
         run: python -c "import glob,subprocess,sys; wheels=glob.glob('wheelhouse/*.whl'); assert len(wheels)==1, wheels; subprocess.check_call([sys.executable,'-m','pip','install','--force-reinstall','--no-deps',wheels[0]])"
       - name: Check installed Python dependency consistency
