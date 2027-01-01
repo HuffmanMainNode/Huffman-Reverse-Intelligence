@@ -6,9 +6,11 @@ Milestones are not complete until code, tests, documentation and exact-commit ev
 - [x] Establish public scope, acceptable-use policy, threat model, architecture and capability registry.
 - [x] Select Apache-2.0 for original HRI materials.
 - [x] Publish dependency/license inventory and CI SBOM generation.
-- [x] Port the initial read-only Rust/Python artifact-intake implementation to a public review branch.
-- [ ] Complete public PR review and exact-head CI validation.
-- [ ] Verify third-party notices and provenance before the first public release.
+- [x] Merge the read-only Rust/Python artifact-intake implementation into public main (PR #4).
+- [x] Pass exact PR-head Linux, Windows, and supply-chain checks (run #53106678375).
+- [x] Publish Apache-2.0 LICENSE, NOTICE, dependency inventory, SBOM and third-party license tooling.
+- [ ] Complete post-merge main CI revalidation and clean-machine install review.
+- [ ] Verify release artifacts, provenance, and security review before the first versioned public release.
 
 ## Phase 1 — Artifact intake and object metadata
 - [x] Local read-only file intake and streaming SHA-256.
