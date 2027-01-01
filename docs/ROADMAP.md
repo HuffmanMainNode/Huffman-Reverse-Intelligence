@@ -25,7 +25,8 @@ Milestones are not complete until code, tests, documentation and exact-commit ev
 - [ ] Add malformed-input fuzzing and Windows reparse-point/parent-component tests.
 
 ## Phase 2 — Instruction analysis
-- [ ] Integrate a vetted instruction decoder (initial candidates: Capstone and LLVM MC); compare coverage and licensing.
+- [x] Evaluate Capstone, LLVM MC, and external Rizin/Ghidra adapter models; record license and platform trade-offs in [DECODER-ENGINE-EVALUATION.md](DECODER-ENGINE-EVALUATION.md).
+- [ ] Integrate Capstone behind a feature-gated HRI adapter; keep it out of the default path until Linux/Windows builds, license bundle, fixtures, and resource caps pass.
 - [ ] Define architecture-neutral instruction records with address, bytes, mnemonic, operands and decode status.
 - [ ] Add function-boundary hypotheses with explicit confidence and evidence references.
 - [ ] Build cross-reference and basic-block graphs from validated decode streams.
