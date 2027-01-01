@@ -55,6 +55,27 @@ jobs:
         run: python -m pip check
       - name: Verify installed CLI and core binary
         run: python tests/python/installed_cli_smoke.py
+      - name: Stage independently installable validation packages
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp target/release/hri-core.exe dist/hri-core-windows-x86_64.exe
+          else
+            cp target/release/hri-core dist/hri-core-linux-x86_64
+          fi
+          cp wheelhouse/*.whl dist/
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            cp sbom.spdx.json dist/
+            cp third-party-licenses.zip dist/THIRD-PARTY-LICENSES.zip
+            cp THIRD-PARTY-NOTICES.md dist/
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hri-validation-${{ matrix.os }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 5
 
   supply-chain:
     runs-on: ubuntu-latest
