@@ -1,29 +1,36 @@
 # Alpha implementation review record
 
-**Branch:** `implementation/alpha-artifact-intake`  
-**Public review:** [PR #3](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/pull/3)  
-**Source workspace:** private HRI engineering repository  
+**State:** MERGED into public `main`; PRE-ALPHA; no versioned release yet.  
+**Public PR:** [#4 — Publish HRI alpha artifact intake](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/pull/4)  
+**Merge commit:** `9d1b434e7da3308b321266643e020202caf6b936`  
+**PR head validated:** `d0febb2b7354df3020ed6a7cb93f3f23a38cd9f7`  
+**PR CI:** [run #53106678375](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/actions/runs/53106678375) — Ubuntu, Windows, and supply-chain jobs passed.  
+**Source workspace:** private HRI engineering repository.  
 **Source code head:** `6bf14cfba627cdcc3ae6a37f12fce8599b296ed2`  
-**Source workspace verification:** [run #53084966972](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence-Private/actions/runs/53084966972), Linux + Windows + supply-chain jobs successful.
+**Source workspace CI:** [run #53084966972](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence-Private/actions/runs/53084966972) — Linux, Windows, and supply-chain jobs passed.
 
 ## What was transferred
 
-The public branch contains the Rust artifact intake and ELF/PE metadata parsers, Python CLI, tests, Cargo lockfile, dependency inventory, threat model, SBOM and license collection scripts, and cross-platform CI. Original HRI code is licensed Apache-2.0. Third-party packages remain under their own licenses.
+The public repository now contains the Rust artifact intake and ELF/PE metadata parsers, Python CLI, tests, Cargo lockfile, dependency inventory, threat model, SBOM and license collection scripts, and cross-platform CI. Original HRI code is licensed Apache-2.0. Third-party packages remain under their own licenses.
 
-## Required public validation
+## Verified public PR checks
 
-The private workspace's passing run is provenance evidence for the source snapshot, not public-branch CI evidence. The public PR must pass its own Linux and Windows jobs and supply-chain audit before merge.
+- Ubuntu Rust formatting, tests, Clippy, Python tests, release build, wheel installation, and CLI/core smoke test passed.
+- Windows equivalent checks passed.
+- Supply-chain workflow passed, including immutable Action pin validation, SBOM generation, third-party license collection, and cargo-deny.
+- These results validate the configured CI scope only. They are not a formal security audit or proof of complete parser correctness.
 
-## Known release blockers
+## Remaining release blockers
 
 1. Parent-component symlink/reparse-point and filesystem mutation-race behavior needs dedicated adversarial tests and documented residual limits.
-2. The ELF and PE parsers currently expose bounded header/structural metadata only; they are not complete object-format validators.
+2. ELF and PE parsers expose bounded header/structural metadata only; they are not complete object-format validators.
 3. No instruction decoder, disassembler, function recovery, cross-reference graph, CFG, decompiler, debugger, or dynamic analysis is implemented.
 4. No reproducible licensed benchmark corpus or ground-truth dataset is published.
 5. No signed evidence manifest, key lifecycle, or attestation pipeline is implemented.
 6. No OS sandbox, filesystem containment, or network egress enforcement is provided by HRI.
-7. Clean-machine install and artifact verification must be recorded for the public PR.
+7. Clean-machine installation outside CI and release artifact verification must be recorded.
+8. No versioned public release exists.
 
 ## Review discipline
 
-Do not close a blocker based on documentation or a green unrelated workflow. Attach exact commit, test command, environment, result, and residual limitations. Keep this PR draft until the required public checks and human review are complete.
+Do not close a blocker based on documentation or a green unrelated workflow. Attach exact commit, test command, environment, result, and residual limitations. Do not label HRI a Ghidra/IDA replacement or claim parity/superiority without independently reproduced benchmark evidence.
