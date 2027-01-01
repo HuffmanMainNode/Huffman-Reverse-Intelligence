@@ -30,7 +30,8 @@ This is an artifact-intake and header-metadata foundation—not a complete rever
 | Firmware, mobile, protocol, document analysis | Research only |
 | Dynamic analysis / sample execution | Not implemented; input artifacts are never executed by this core |
 | OS sandbox, filesystem containment, network isolation | Not provided |
-| Signed evidence ledger / attestation | Not implemented |
+| Signed evidence ledger | Not implemented |
+| GitHub build provenance for version-tag release assets | Configured in tag-only release workflow; first tag run not yet verified |
 
 ## Quick start
 

@@ -31,7 +31,8 @@ The exact tag, source commit, workflow run, platform results, and generated chec
 - Parent path components may traverse symlinks/reparse points; final-component no-follow handling is not a complete hostile-filesystem defense.
 - File size and modification-time checks cannot prove immutable content on every filesystem.
 - ELF and PE support is bounded header/metadata inspection, not complete format validation; section contents, imports/exports, relocations, resources, certificates, and code are not extracted.
-- No signed evidence manifests, signing-key management, or provenance attestations.
+- No signed evidence ledger or user-managed signing-key lifecycle.
+- GitHub build-provenance attestations are configured for version-tag release assets in a dedicated least-privilege job. The first tag-triggered run has not yet been executed or independently verified.
 - Not Ghidra/IDA-equivalent and not production-certified for hostile multi-user environments.
 
 ## Downloads and integrity
