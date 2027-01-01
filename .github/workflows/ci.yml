@@ -101,3 +101,27 @@ jobs:
           echo "$(dirname "$CARGO_DENY_BIN")" >> "$GITHUB_PATH"
       - name: Audit Rust dependencies, licenses, and sources
         run: cargo deny --all-features check
+
+  wheel-reproducibility:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: hri-validation-*
+          path: artifacts
+      - name: Compare platform-independent Python wheel bytes
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+
+          wheels = sorted(Path("artifacts").rglob("hri_cli-*.whl"))
+          if len(wheels) != 2:
+              raise SystemExit(f"expected one wheel per platform, found {len(wheels)}: {wheels}")
+          digests = {p.name: sha256(p.read_bytes()).hexdigest() for p in wheels}
+          print(digests)
+          if len(set(digests.values())) != 1:
+              raise SystemExit("Linux and Windows Python wheels are not byte-for-byte reproducible")
+          print("WHEEL_REPRODUCIBLE_OK")
+          PY
