@@ -77,7 +77,7 @@ Original HRI project materials are licensed under Apache-2.0. See [LICENSE](LICE
 
 ## Research direction
 
-The active study target is the accessible multi-engine binary-analysis workbench: public capability research across IDA Pro, Ghidra, and Rizin, followed by independent implementation and reproducible evaluation. See [T-0002 dossier](https://github.com/HuffmanMainNode/REVERSE-ENGINEERING-TARGETS/blob/main/docs/T-0002-BINARY-ANALYSIS-WORKBENCH.md).
+The active study target is the accessible multi-engine binary-analysis workbench: public capability research across IDA Pro, Ghidra, and Rizin, followed by independent implementation and reproducible evaluation. See [T-0002 dossier](https://github.com/HuffmanMainNode/REVERSE-ENGINEERING-TARGETS/blob/main/docs/T-0002-BINARY-ANALYSIS-WORKBENCH.md) and the [decoder-engine evaluation](docs/DECODER-ENGINE-EVALUATION.md), which selects Capstone for a bounded cross-platform integration spike; it is not yet integrated.
 
 HRI does not claim Ghidra/IDA parity, universal compatibility, or performance superiority. Next milestones are deeper ELF/PE table validation, Mach-O metadata, instruction decoding through vetted libraries, function/CFG analysis, a licensed ground-truth corpus, and differential benchmarks.
 
