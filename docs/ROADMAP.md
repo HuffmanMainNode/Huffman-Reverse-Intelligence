@@ -9,8 +9,11 @@ Milestones are not complete until code, tests, documentation and exact-commit ev
 - [x] Merge the read-only Rust/Python artifact-intake implementation into public main (PR #4).
 - [x] Pass exact PR-head Linux, Windows, and supply-chain checks (run #53106678375).
 - [x] Publish Apache-2.0 LICENSE, NOTICE, dependency inventory, SBOM and third-party license tooling.
-- [x] Complete post-merge main CI revalidation on exact commit `404d5296eabb91f60b066437be0e435682258e1d` (run #53106990676, Ubuntu + Windows + supply-chain passed).
+- [x] Complete post-merge main CI revalidation (run #53106990676, Ubuntu + Windows + supply-chain passed).
+- [x] Build Linux/Windows validation packages and pass exact-head CI with wheel-reproducibility gate (run #53107992171).
+- [x] Verify Linux/Windows Python wheel byte identity after deterministic normalization.
 - [ ] Complete independent clean-machine install review.
+- [ ] Run and inspect the tag-gated draft-release workflow before publishing any versioned release.
 - [ ] Verify release artifacts, provenance, and security review before the first versioned public release.
 
 ## Phase 1 — Artifact intake and object metadata
