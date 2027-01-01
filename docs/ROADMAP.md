@@ -9,6 +9,7 @@ All entries are planned work until merged, tested, and documented. Priorities ma
 - [ ] Establish contribution and release governance
 
 ## Phase 1: Reproducible artifact foundation
+- [ ] Implement the research specification in [RECONSTRUCTION-ALGORITHM.md](RECONSTRUCTION-ALGORITHM.md); specification is not implementation
 - [ ] Local artifact intake and SHA-256 identity
 - [ ] Versioned evidence manifest
 - [ ] Bounded file identification and parser limits
