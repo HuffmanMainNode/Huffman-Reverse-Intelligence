@@ -51,6 +51,10 @@ jobs:
         env:
           SOURCE_DATE_EPOCH: "1798761600"
         run: python -m pip wheel . --no-deps --wheel-dir wheelhouse
+      - name: Normalize wheel metadata and archive representation
+        env:
+          SOURCE_DATE_EPOCH: "1798761600"
+        run: python scripts/normalize_wheel.py wheelhouse/hri_cli-0.1.0-py3-none-any.whl
       - name: Install built wheel
         run: python -c "import glob,subprocess,sys; wheels=glob.glob('wheelhouse/*.whl'); assert len(wheels)==1, wheels; subprocess.check_call([sys.executable,'-m','pip','install','--force-reinstall','--no-deps',wheels[0]])"
       - name: Check installed Python dependency consistency
@@ -119,7 +123,7 @@ jobs:
           wheels = sorted(Path("artifacts").rglob("hri_cli-*.whl"))
           if len(wheels) != 2:
               raise SystemExit(f"expected one wheel per platform, found {len(wheels)}: {wheels}")
-          digests = {p.name: sha256(p.read_bytes()).hexdigest() for p in wheels}
+          digests = {str(p.relative_to("artifacts")): sha256(p.read_bytes()).hexdigest() for p in wheels}
           print(digests)
           if len(set(digests.values())) != 1:
               raise SystemExit("Linux and Windows Python wheels are not byte-for-byte reproducible")
