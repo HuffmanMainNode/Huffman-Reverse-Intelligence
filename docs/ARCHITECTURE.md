@@ -43,7 +43,7 @@ The Python layer is expected to own:
 - Optional adapter discovery and orchestration.
 - Export of evidence bundles and machine-readable reports.
 
-The interface between Python and Rust must be versioned and tested. The initial transport may be a Python extension or a subprocess interface; choose only after a small measured prototype evaluates packaging complexity, crash isolation, portability, and maintenance. Do not maintain two competing interfaces without a demonstrated need.
+The initial interface is a versioned subprocess protocol: the Python CLI invokes the Rust core executable through Cargo and validates the `HRI1` response marker before constructing JSON output. This favors crash isolation and a simple cross-platform boundary during bootstrap. A packaged binary-discovery and installation workflow remains future work; do not add a Python extension unless measured packaging or performance evidence justifies it.
 
 ### Specialist adapters
 
